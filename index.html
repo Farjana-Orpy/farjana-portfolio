@@ -316,24 +316,36 @@ section[id] { scroll-margin-top: 132px; }
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: linear-gradient(90deg, rgba(248,246,251,.98) 0%, rgba(248,246,251,.90) 36%, rgba(248,246,251,.38) 68%, rgba(248,246,251,.20) 100%), url("assets/research-studio.webp");
+  background-image: linear-gradient(90deg, rgba(248,246,251,.78) 0%, rgba(248,246,251,.74) 40%, rgba(248,246,251,.38) 72%, rgba(248,246,251,.28) 100%), url("assets/research-studio.webp");
   background-size: cover;
   background-position: center;
-  opacity: .55;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+  opacity: .88;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%);
 }
 #home .desk-illustration { display: none !important; }
 #home .hero-copy { position: relative; z-index: 1; }
 @media (max-width: 820px) {
   #home.hero.page::before {
-    background-image: linear-gradient(90deg, rgba(248,246,251,.88), rgba(248,246,251,.72)), url("assets/research-studio.webp");
-    opacity: .52;
-    background-position: center right;
+    background-image: linear-gradient(90deg, rgba(248,246,251,.78), rgba(248,246,251,.70)), url("assets/research-studio.webp");
+    opacity: .85;
+    background-position: center center;
   }
 }
 @media (max-width: 520px) {
   #home.hero.page { padding-inline: 15px; }
+}
+
+/* Contact-only: center the complete contact block within the visible viewport. */
+#contact.contact-section {
+  min-height: calc(100vh - 132px);
+  min-height: calc(100svh - 132px);
+  align-content: center;
+  align-items: center;
+  padding-block: 60px;
+}
+@media (max-width: 820px) {
+  #contact.contact-section { min-height: calc(100vh - 92px); min-height: calc(100svh - 92px); padding-block: 45px; }
 }
 
 /* Stronger accent contrast within selected content sections; preserve the original palette elsewhere. */
@@ -478,10 +490,10 @@ const modal=document.getElementById('cvModal');document.querySelectorAll('.openC
     if (targetHash !== '#home') {
       // Align each visible section title, NOT the top of its padded section.
       // This prevents a sliver of the previous section appearing under the navbar.
-      const heading = target.querySelector('h2') || target;
+      const heading = targetHash === '#contact' ? target : (target.querySelector('h2') || target);
       const headingY = window.scrollY + heading.getBoundingClientRect().top;
       const headerHeight = header ? header.getBoundingClientRect().height : 0;
-      top = Math.max(0, Math.round(headingY - headerHeight - headingGap));
+      top = Math.max(0, Math.round(headingY - headerHeight - (targetHash === '#contact' ? 0 : headingGap)));
     }
     const behavior = animate && !reducedMotion.matches ? 'smooth' : 'instant';
     window.scrollTo({top, behavior});
