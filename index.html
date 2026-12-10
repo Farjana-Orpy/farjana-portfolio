@@ -45,6 +45,21 @@ button { font: inherit; }
 .social-line a:hover { color: var(--accent); }
 
 .desk-illustration { position: relative; min-height: 440px; border-radius: 3px; background: linear-gradient(#eee9f7 0 70%, #dce9e5 70% 71%, #f8eee8 71%); overflow: hidden; box-shadow: var(--shadow); }
+/* Feather the new hero artwork into the existing page background. */
+.desk-illustration:has(> img[src="assets/researcher-horizon.webp"]) {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+.desk-illustration:has(> img[src="assets/researcher-horizon.webp"]) > :not(img) {
+  visibility: hidden;
+}
+.desk-illustration > img[src="assets/researcher-horizon.webp"] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 11%, #000 89%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 91%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 11%, #000 89%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 91%, transparent);
+  mask-composite: intersect;
+}
 .sun-disc { position: absolute; width: 128px; height: 128px; border-radius: 50%; top: 48px; right: 45px; background: #d8a9b9; opacity: .73; }
 .wall-note { position: absolute; padding: 7px 9px; background: #fff9da; box-shadow: 0 4px 12px rgba(0,0,0,.08); font-size: 8px; font-weight: 800; letter-spacing: .12em; transform: rotate(-4deg); }
 .note-a { top: 42px; left: 38px; }.note-b { top: 96px; left: 62px; transform: rotate(3deg); background: #dff2ee; }
