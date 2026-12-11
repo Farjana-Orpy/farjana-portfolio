@@ -461,26 +461,12 @@ section[id] { scroll-margin-top: 132px; }
 #projects .project-filter-bar{margin:18px 0 23px}
 @media(min-width:460px) and (max-width:699px){#projects .portfolio-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 
-/* Warm blush and cream palette for the portfolio content, retaining the homepage artwork. */
-body { background: linear-gradient(135deg, #f5e2e7 0%, #f8ebdf 52%, #f3dfe6 100%); background-attachment: fixed; }
-#home.hero.page { background: linear-gradient(135deg,#f8f6fb 0%,#f2f6f4 48%,#fbf4ef 100%); background-attachment: fixed; }
-main > section:not(#home) {
-  --paper: #fff3eb;
-  --muted: #62545e;
-  --line: #dcc4c9;
-  --accent: #4c5d98;
-  --accent-2: #8e4865;
-  --teal: #376f69;
-}
-#skills.soft-section, #achievements.soft-section { background: #f2dfe5; }
-#experience.soft-section { background: #f5e5d9; }
-#education .education-card, #achievements .highlights-grid article { background: #fff3eb; border-color: #dcc4c9; }
-#projects .portfolio-project-card { background: #fff3eb; border-color: #dcc4c9; }
-#projects .project-card-cover { background: #f0e0e2; }
-#projects .card-project-tags span { background: #f0dfe4; border-color: #dfc5cf; color: #674859; }
-#projects .project-case-open { background: #f0dfe4; border-color: #dfc5cf; color: #674859; }
-#projects .project-case-open:hover { background: #ead2dd; }
-footer { background: #efd9e0; border-color: #dcc4c9; color: #62545e; text-transform: none; }
+/* One quiet blush-cream canvas throughout, with original project styling. */
+body { background: #f7eff0; }
+#home.hero.page { background: transparent; }
+#skills.soft-section, #experience.soft-section, #achievements.soft-section { background: transparent; }
+.site-header, .site-header nav.open { background-color: rgba(247,239,240,.96); }
+footer { background: transparent; text-transform: none; }
 </style><script>(function(){const data={"quizverse":[["quizverse-quiz.jpg","Timed quiz interface"],["quizverse-admin.jpg","Question management"],["quizverse-signup.jpg","Registration"],["quizverse-login.jpg","Login"]],"fire-robot":[["fire-robot-full.jpg","Completed robot prototype"],["fire-robot-detail.jpg","Electronics and water system"]],"smart-menu":[["smart-menu-main.jpg","Restaurant menu"],["smart-menu-orders.jpg","Order management"],["smart-menu-add-item.jpg","Menu item creation"],["smart-menu-order-form.jpg","Customer ordering"]],"safesherides":[["safesherides-title.jpg","Business proposal"],["safesherides-problem.jpg","Problem statement"],["safesherides-solution.jpg","Proposed solution"],["safesherides-finance.jpg","Financial forecast"],["safesherides-future.jpg","Future vision"]],"gradmap":[["gradmap-dashboard.webp","Graduate study dashboard"],["gradmap-universities.webp","University directory"],["gradmap-supervisors.webp","Supervisor matching"],["gradmap-deadlines.webp","Admissions deadline tracker"]],"mu-transit":[["mu-transit-timetable.webp","Bus timetable and journey finder"],["mu-transit-gps.webp","Private GPS testing"],["mu-transit-admin.webp","Transport management panel"]],"skillbridge":[["skillbridge-student.webp","Student dashboard and recommendations"],["skillbridge-employer.webp","Employer workspace"],["skillbridge-admin.webp","Administrator review"]]};document.querySelectorAll('#projects [data-gallery]').forEach(nav=>{let index=0;const slides=data[nav.dataset.gallery],cover=nav.closest('.gallery-cover'),img=cover.querySelector('img'),count=nav.querySelector('.project-gallery-count'),caption=cover.querySelector('.project-gallery-caption');if(!slides||!img)return;nav.querySelectorAll('button[data-gallery-step]').forEach(b=>b.addEventListener('click',()=>{index=(index+Number(b.dataset.galleryStep)+slides.length)%slides.length;const [file,label]=slides[index];cover.classList.add('is-switching');img.src='assets/'+file;img.alt=label;caption.textContent=label;count.textContent=(index+1)+' / '+slides.length;const show=()=>cover.classList.remove('is-switching');if(img.complete)show();else img.addEventListener('load',show,{once:true});setTimeout(show,350);}));});})();</script></section>
 <section id="experience" class="page section soft-section"><h2>Experience</h2><div class="timeline-card"><div class="timeline-dot"></div><div><span>Private Tutor</span><h3>Academic Tutoring</h3><p>I have provided private tutoring, focusing on clear explanations and helping students improve their academic understanding and performance.</p></div></div><div class="timeline-card"><div class="timeline-dot"></div><div><span>Current Academic Work</span><h3>GradMap BD Research & System Design</h3><p>Researching official program requirements and designing a graduate study readiness, discovery, and planning platform for Bangladeshi students.</p></div></div></section>
 <section id="education" class="page section"><h2>Education</h2><div class="education-card main-degree"><div><small>Expected graduation · December 2027</small><h3>Metropolitan University, Sylhet</h3><p>BSc in Computer Science and Engineering</p></div><strong>CGPA 3.93 / 4.00<br><span>First 7 semesters</span></strong></div><div class="education-grid"><div class="education-card"><small>Passing year · 2022</small><h3>Govt. MC Academy School and College</h3><p>Higher Secondary Certificate (HSC)</p><strong>GPA 5.00 / 5.00</strong></div><div class="education-card"><small>Passing year · 2020</small><h3>Govt. MC Academy School and College</h3><p>Secondary School Certificate (SSC)</p><strong>GPA 4.78 / 5.00</strong></div></div><div class="coursework"><h3>Relevant Coursework</h3><p>Data Structures · Algorithms · Database Management Systems · Statistics · Object-Oriented Programming · Operating Systems · Microprocessor & Interfacing · Competitive Programming · Communication Engineering · Computer Organization & Architecture · Digital Logic · Calculus · Linear Algebra · Discrete Mathematics · Web Programming · Artificial Intelligence · Software Engineering</p></div></section>
